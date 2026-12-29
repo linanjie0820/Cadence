@@ -1,0 +1,1 @@
+{"sample_id":"demo","duration":6.0,"processing_s":1.5,"events":[{"t":800,"text":"今"},{"t":800,"text":"天"},{"t":1200,"text":"，"},{"t":4000,"text":"阳光明媚。"}],"prediction":"今天，阳光明媚。"}

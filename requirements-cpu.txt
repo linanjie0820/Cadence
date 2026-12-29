@@ -1,0 +1,3 @@
+# CPU trajectory demo, evaluation from timestamps and paper verifier
+numpy>=1.26
+regex>=2023.10.3

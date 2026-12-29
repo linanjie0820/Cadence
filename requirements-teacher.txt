@@ -1,0 +1,6 @@
+# Use an isolated environment with CUDA and system ICU. See docs/data.md.
+vllm==0.23.0
+pysbd==0.3.4
+regex
+numpy
+transformers

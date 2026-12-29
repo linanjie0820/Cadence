@@ -1,0 +1,7 @@
+# Install torch first, then add a FireRedVAD checkout to PYTHONPATH.
+numpy>=1.26,<2
+soundfile==0.13.1
+kaldiio==2.18.1
+kaldi-native-fbank==1.15
+textgrid
+onnxruntime>=1.18

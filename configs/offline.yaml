@@ -1,0 +1,88 @@
+schema_version: 1
+experiment:
+  name: offline
+  workspace: .
+  output_root: .
+  seed: 42
+runtime:
+  distributed: ddp
+  world_size: 8
+  autocast_dtype: bfloat16
+  trainable_master_dtype: float32
+  optimizer_state_dtype: float32
+  frozen_audio_dtype: bfloat16
+  parallel_acoustic_batch: true
+  acoustic_max_lanes: 4
+  flash_attention_deterministic: true
+  cuda_allocator_config: expandable_segments:True
+  ddp_gradient_as_bucket_view: true
+model:
+  path: null
+  local_files_only: true
+  fix_mistral_regex: true
+  freeze_prefixes:
+  - thinker.audio_tower.
+  train_prefixes:
+  - thinker.model.
+  - thinker.lm_head.
+  preserve_tied_embeddings: true
+  audio_tower_eval: true
+  audio_no_grad: true
+  gradient_checkpointing_llm: true
+  gradient_checkpointing_layer_count: 6
+  checkpoint_use_reentrant: false
+  train_use_cache: false
+  attention:
+    audio_backend: flash_attention_2
+    llm_backend: flash_attention_2
+    require_audio_window_validation: true
+    allow_unmasked_sdpa_audio_fallback: false
+    n_window: 50
+    n_window_infer: 800
+task:
+  type: offline_s2tt
+  prompt_template: Translate {source_language_name} speech into {target_language_name}. Output only the translation.
+  output_format: translation_only
+  train_eos_token_id: 151645
+  pad_token_id: 151643
+  include_transcript_in_input: false
+  include_streaming_steps: false
+data:
+  source_schema: filtered_translation
+  train_source: null
+  prepared_dir: null
+  audio:
+    sample_rate: 16000
+  text:
+    max_sequence_tokens: 2048
+training:
+  epochs: 2
+  micro_batch_size_per_gpu: 8
+  gradient_accumulation_steps: 1
+  expected_global_batch_size: 64
+  loss_normalization: global_target_tokens_per_optimizer_step
+  optimizer:
+    type: adamw
+    fused: true
+    learning_rate: 1.0e-05
+    shared_embedding_head_learning_rate: 5.0e-06
+    betas:
+    - 0.9
+    - 0.95
+    eps: 1.0e-08
+    weight_decay: 0.01
+    bias_norm_embedding_weight_decay: 0.0
+    deduplicate_shared_parameters: true
+  scheduler:
+    type: cosine_with_min_lr
+    min_lr_rate: 0.1
+    warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  dataloader:
+    workers_per_rank: 2
+    pin_memory: true
+    persistent_workers: false
+    prefetch_factor: 2
+logging:
+  log_steps: 5
+  tensorboard: false

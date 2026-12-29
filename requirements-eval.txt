@@ -1,0 +1,11 @@
+# Sentence alignment, corpus BLEU and YAML reference conversion.
+numpy>=1.26
+omnisteval==0.1.10
+sacrebleu>=2.5.1
+PyYAML>=6
+# Offline VAD also needs the FireRedVAD checkout and PyTorch.
+# See docs/evaluation.md for the separate ONNX environment option.
+soundfile>=0.13
+kaldiio==2.18.1
+kaldi-native-fbank==1.15
+onnxruntime>=1.18

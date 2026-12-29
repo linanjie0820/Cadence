@@ -1,0 +1,4 @@
+# For the InfiniSST-style comparison. Install GPU dependencies first.
+simalign==0.4
+jieba==0.42.1
+regex

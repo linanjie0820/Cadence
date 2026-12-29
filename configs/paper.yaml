@@ -1,0 +1,18 @@
+# Applied by training/precompute.py --profile paper on top of the model template.
+seed: 42
+world_size: 8
+gradient_accumulation_steps: 1
+learning_rate: 1.0e-05
+shared_embedding_head_learning_rate: 5.0e-06
+warmup_ratio: 0.03
+offline:
+  epochs: 2
+  micro_batch_size_per_gpu: 8
+  expected_global_batch_size: 64
+  scheduler: cosine_with_min_lr
+  min_lr_rate: 0.1
+streaming:
+  epochs: 1
+  micro_batch_size_per_gpu: 2
+  expected_global_batch_size: 16
+  scheduler: cosine
